@@ -1,0 +1,15 @@
+# Function flags for the shared Walla Walla Travel project (eabqmcvmpkbpyhhpbcij).
+# This is not a full local-stack config. Each function checks the caller itself
+# with auth.getUser() and public.milton_station_admins, so verify_jwt stays off.
+# That lets browser preflight succeed and accepts the project's current JWT signing keys.
+
+project_id = "eabqmcvmpkbpyhhpbcij"
+
+[functions.milton_station_send_certificate]
+verify_jwt = false
+
+[functions.milton_station_invite_admin]
+verify_jwt = false
+
+[functions.milton_station_remove_admin]
+verify_jwt = false

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resale certificate — Milton Station admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/admin/">
+        <img class="brand-mark" src="/assets/logo-badge.png" width="52" height="52" alt="">
+        <span class="brand-text">
+          <span class="brand-name">Milton Station</span>
+          <span class="brand-tag">Admin</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Admin">
+        <a href="/admin/certificate/" data-nav="certificate">Certificate</a>
+        <a href="/admin/history/" data-nav="history">History</a>
+        <a href="/admin/settings/" data-nav="settings">Settings</a>
+        <a href="/admin/admins/" data-nav="admins">Admins</a>
+        <button type="button" class="nav-button" id="sign-out" hidden>Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="admin-main">
+    <div class="wrap">
+      <p class="demo-banner" data-demo-banner hidden>Local preview. Nothing is saved to Supabase and no email is sent.</p>
+      <p class="section-label">Oregon Form 150-800-002</p>
+      <h1>Resale certificate</h1>
+      <p class="admin-who" data-admin-who hidden></p>
+      <p class="admin-lead">The official Oregon Business Registry resale certificate. Business details come from Settings. For each vendor, add who it’s for, what you’re buying to resell, and a signature.</p>
+      <div class="cert-layout">
+        <form class="admin-card admin-form" id="certificate-form" novalidate>
+          <h2>Purchaser</h2>
+          <dl class="summary" id="purchaser-summary"></dl>
+          <p class="field-hint"><a href="/admin/settings/">Edit business details</a></p>
+
+          <h2>This vendor</h2>
+          <div class="form-field">
+            <label for="vendor-name">Vendor name <span class="req">(required)</span></label>
+            <input id="vendor-name" name="vendor_name" type="text" required maxlength="200" autocomplete="organization">
+          </div>
+          <div class="form-field">
+            <label for="vendor-email">Vendor email <span class="req">(required)</span></label>
+            <input id="vendor-email" name="vendor_email" type="email" required maxlength="254" autocomplete="off">
+            <p class="field-hint">The certificate is attached and sent here. info@miltonstation.com and you are copied.</p>
+          </div>
+          <div class="form-field">
+            <label for="vendor-address">Vendor address <span class="optional">(optional)</span></label>
+            <input id="vendor-address" name="vendor_address" type="text" maxlength="300" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label for="vendor-account">Account number <span class="optional">(optional)</span></label>
+            <input id="vendor-account" name="vendor_account" type="text" maxlength="80" autocomplete="off">
+            <p class="field-hint">The Oregon form has no vendor field. The name, address, and account go in the email and the history log.</p>
+          </div>
+
+          <h2>Goods for resale</h2>
+          <div class="form-field">
+            <label for="goods">Description on the certificate <span class="req">(required)</span></label>
+            <textarea id="goods" name="goods_description" required maxlength="2000"></textarea>
+          </div>
+          <div class="check-row">
+            <input id="blanket" name="blanket" type="checkbox">
+            <label for="blanket">Blanket certificate — cover purchases from this seller generally, not one order.</label>
+          </div>
+
+          <h2>Signature</h2>
+          <div class="form-field">
+            <label for="signer-name">Name of person signing <span class="req">(required)</span></label>
+            <input id="signer-name" name="signer_name" type="text" required maxlength="120" autocomplete="name">
+          </div>
+          <div class="form-field">
+            <label for="signer-title">Title <span class="req">(required)</span></label>
+            <input id="signer-title" name="signer_title" type="text" required maxlength="80" value="Owner">
+          </div>
+          <div class="form-field">
+            <label for="signed-on">Date</label>
+            <input id="signed-on" name="signed_on" type="date" required>
+          </div>
+          <fieldset class="signature-box" id="signature">
+            <legend>How you’ll sign</legend>
+            <div class="segmented" role="radiogroup" aria-label="Signature type">
+              <label><input type="radio" name="signature_mode" value="typed" checked> Typed name</label>
+              <label><input type="radio" name="signature_mode" value="drawn"> Draw</label>
+              <label><input type="radio" name="signature_mode" value="saved" disabled> Saved</label>
+            </div>
+            <canvas data-signature-typed width="900" height="220" class="signature-canvas" aria-label="Typed signature preview"></canvas>
+            <div data-signature-draw-wrap hidden>
+              <canvas data-signature-draw width="900" height="280" class="signature-canvas signature-draw" aria-label="Draw your signature"></canvas>
+              <p class="field-hint">Draw with a finger or mouse. The line on the form is added for you.</p>
+              <button type="button" class="btn btn-ghost" data-signature-clear>Clear drawing</button>
+            </div>
+            <div data-signature-saved-wrap hidden>
+              <img data-signature-saved class="signature-saved" alt="Saved signature" hidden>
+            </div>
+            <p class="alt-actions"><button type="button" class="btn btn-ghost" id="save-signature">Save this signature for next time</button></p>
+          </fieldset>
+
+          <div class="cert-actions">
+            <button class="btn btn-ghost" type="button" id="preview">Update preview</button>
+            <button class="btn btn-ghost" type="button" id="download">Download PDF</button>
+            <button class="btn" type="button" id="send">Email to vendor</button>
+          </div>
+          <p class="form-status" id="certificate-status" role="status" tabindex="-1" hidden></p>
+        </form>
+
+        <aside class="admin-card cert-preview">
+          <h2>Preview</h2>
+          <p class="field-hint">The certificate includes this statement, word for word, from the official form:</p>
+          <blockquote class="certification" id="certification"></blockquote>
+          <p class="preview-empty" id="preview-empty">The filled form will show here after you update the preview.</p>
+          <iframe class="pdf-frame" id="pdf-frame" title="Filled Oregon resale certificate" hidden></iframe>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-bottom">Milton Station LLC · <a href="/">Public site</a></p>
+    </div>
+  </footer>
+  <noscript><p class="wrap">This admin page needs JavaScript.</p></noscript>
+  <script src="/assets/vendor/pdf-lib.min.js"></script>
+  <script src="/assets/vendor/supabase.js"></script>
+  <script type="module" src="/assets/admin/pages/certificate.js"></script>
+</body>
+</html>

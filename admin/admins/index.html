@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admins — Milton Station admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/admin/">
+        <img class="brand-mark" src="/assets/logo-badge.png" width="52" height="52" alt="">
+        <span class="brand-text">
+          <span class="brand-name">Milton Station</span>
+          <span class="brand-tag">Admin</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Admin">
+        <a href="/admin/certificate/" data-nav="certificate">Certificate</a>
+        <a href="/admin/history/" data-nav="history">History</a>
+        <a href="/admin/settings/" data-nav="settings">Settings</a>
+        <a href="/admin/admins/" data-nav="admins">Admins</a>
+        <button type="button" class="nav-button" id="sign-out" hidden>Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="admin-main">
+    <div class="wrap">
+      <p class="demo-banner" data-demo-banner hidden>Local preview. Invites are not emailed.</p>
+      <p class="section-label">People</p>
+      <h1>Admins</h1>
+      <p class="admin-who" data-admin-who hidden></p>
+      <p class="admin-lead">Only people on this list can open the admin area. An owner can add or remove others. Removing someone here does not delete their login on the shared project.</p>
+      <p class="form-status" id="admins-status" role="status" tabindex="-1" hidden></p>
+      <div class="admin-card">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="admin-body"></tbody>
+        </table>
+      </div>
+      <form class="admin-card admin-form stack-form" id="invite-form" hidden novalidate>
+        <h2>Add an admin</h2>
+        <div class="form-field">
+          <label for="invite-email">Email</label>
+          <input id="invite-email" name="email" type="email" required maxlength="254" autocomplete="off">
+        </div>
+        <div class="form-field">
+          <label for="invite-name">Name</label>
+          <input id="invite-name" name="display_name" type="text" maxlength="120" autocomplete="off">
+        </div>
+        <div class="form-field">
+          <label for="invite-title">Title</label>
+          <input id="invite-title" name="title" type="text" maxlength="80" autocomplete="off">
+        </div>
+        <div class="form-field">
+          <label for="invite-role">Role</label>
+          <select id="invite-role" name="role">
+            <option value="admin" selected>Admin</option>
+            <option value="owner">Owner</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">Send invite</button>
+      </form>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-bottom">Milton Station LLC · <a href="/">Public site</a></p>
+    </div>
+  </footer>
+  <script src="/assets/vendor/supabase.js"></script>
+  <script type="module" src="/assets/admin/pages/admins.js"></script>
+</body>
+</html>
