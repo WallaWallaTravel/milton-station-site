@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certificate history — Milton Station admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/admin/">
+        <img class="brand-mark" src="/assets/logo-badge.png" width="52" height="52" alt="">
+        <span class="brand-text">
+          <span class="brand-name">Milton Station</span>
+          <span class="brand-tag">Admin</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Admin">
+        <a href="/admin/certificate/" data-nav="certificate">Certificate</a>
+        <a href="/admin/history/" data-nav="history">History</a>
+        <a href="/admin/settings/" data-nav="settings">Settings</a>
+        <a href="/admin/admins/" data-nav="admins">Admins</a>
+        <button type="button" class="nav-button" id="sign-out" hidden>Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="admin-main">
+    <div class="wrap">
+      <p class="demo-banner" data-demo-banner hidden>Local preview. Downloads rebuild the official form in the browser. Resend does not email anyone.</p>
+      <p class="section-label">File</p>
+      <h1>History</h1>
+      <p class="admin-who" data-admin-who hidden></p>
+      <p class="admin-lead">Every certificate you save is listed here. Download the PDF again, or email it to the vendor.</p>
+      <p class="form-status" id="history-status" role="status" tabindex="-1" hidden></p>
+      <div class="admin-card">
+        <p id="history-empty" hidden>No certificates yet. The first one you save will show up here.</p>
+        <table class="admin-table" id="history-table" hidden>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Vendor</th>
+              <th>Goods</th>
+              <th>Signer</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-bottom">Milton Station LLC · <a href="/">Public site</a></p>
+    </div>
+  </footer>
+  <script src="/assets/vendor/pdf-lib.min.js"></script>
+  <script src="/assets/vendor/supabase.js"></script>
+  <script type="module" src="/assets/admin/pages/history.js"></script>
+</body>
+</html>

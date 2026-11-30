@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings — Milton Station admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/admin/">
+        <img class="brand-mark" src="/assets/logo-badge.png" width="52" height="52" alt="">
+        <span class="brand-text">
+          <span class="brand-name">Milton Station</span>
+          <span class="brand-tag">Admin</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Admin">
+        <a href="/admin/certificate/" data-nav="certificate">Certificate</a>
+        <a href="/admin/history/" data-nav="history">History</a>
+        <a href="/admin/settings/" data-nav="settings">Settings</a>
+        <a href="/admin/admins/" data-nav="admins">Admins</a>
+        <button type="button" class="nav-button" id="sign-out" hidden>Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="admin-main">
+    <div class="wrap">
+      <p class="demo-banner" data-demo-banner hidden>Local preview. Changes stay in this browser tab.</p>
+      <p class="section-label">Settings</p>
+      <h1>Business details</h1>
+      <p class="admin-who" data-admin-who hidden></p>
+      <p class="admin-lead">These fields are printed on every Oregon resale certificate. The title under your name can be changed on each certificate.</p>
+      <div class="split">
+        <form class="admin-card admin-form" id="business-form" novalidate>
+          <h2>On the form</h2>
+          <div class="form-field">
+            <label for="purchaser-name">Purchaser / business name</label>
+            <input id="purchaser-name" name="purchaser_name" type="text" required maxlength="160">
+          </div>
+          <div class="form-field">
+            <label for="registry">Oregon Business Registry number</label>
+            <input id="registry" name="registry_number" type="text" required maxlength="40">
+          </div>
+          <div class="form-field">
+            <label for="address">Address</label>
+            <input id="address" name="address" type="text" required maxlength="240">
+          </div>
+          <div class="form-field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" required maxlength="40">
+          </div>
+          <fieldset class="signature-box">
+            <legend>This business’ only physical location is in Oregon</legend>
+            <div class="choice-row">
+              <label><input type="radio" name="only_oregon_location" value="yes" checked> Yes</label>
+              <label><input type="radio" name="only_oregon_location" value="no"> No</label>
+            </div>
+          </fieldset>
+          <div class="form-field">
+            <label for="property-sold">Type of tangible property the business sells</label>
+            <textarea id="property-sold" name="property_sold" required maxlength="800"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="default-goods">Default description of goods purchased for resale</label>
+            <textarea id="default-goods" name="default_goods_description" required maxlength="2000"></textarea>
+          </div>
+          <button class="btn" type="submit">Save business details</button>
+          <p class="form-status" id="business-status" role="status" tabindex="-1" hidden></p>
+        </form>
+
+        <div>
+          <form class="admin-card admin-form" id="profile-form" novalidate>
+            <h2>Your name on certificates</h2>
+            <div class="form-field">
+              <label for="display-name">Name</label>
+              <input id="display-name" name="display_name" type="text" maxlength="120" autocomplete="name">
+            </div>
+            <div class="form-field">
+              <label for="title">Title</label>
+              <input id="title" name="title" type="text" maxlength="80" autocomplete="organization-title">
+            </div>
+            <fieldset class="signature-box" id="signature">
+              <legend>Saved signature</legend>
+              <div class="segmented">
+                <label><input type="radio" name="signature_mode" value="typed" checked> Typed name</label>
+                <label><input type="radio" name="signature_mode" value="drawn"> Draw</label>
+                <label><input type="radio" name="signature_mode" value="saved" disabled> Saved</label>
+              </div>
+              <canvas data-signature-typed width="900" height="220" class="signature-canvas" aria-label="Typed signature preview"></canvas>
+              <div data-signature-draw-wrap hidden>
+                <canvas data-signature-draw width="900" height="280" class="signature-canvas signature-draw" aria-label="Draw your signature"></canvas>
+                <button type="button" class="btn btn-ghost" data-signature-clear>Clear drawing</button>
+              </div>
+              <div data-signature-saved-wrap hidden>
+                <img data-signature-saved class="signature-saved" alt="Saved signature" hidden>
+              </div>
+            </fieldset>
+            <button class="btn" type="submit">Save my name and signature</button>
+            <p class="form-status" id="profile-status" role="status" tabindex="-1" hidden></p>
+          </form>
+
+          <form class="admin-card admin-form stack-form" id="password-form" novalidate>
+            <h2>Password</h2>
+            <div class="form-field">
+              <label for="new-password">New password</label>
+              <input id="new-password" name="password" type="password" autocomplete="new-password" required minlength="8">
+            </div>
+            <button class="btn btn-ghost" type="submit">Update password</button>
+            <p class="form-status" id="password-status" role="status" tabindex="-1" hidden></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-bottom">Milton Station LLC · <a href="/">Public site</a></p>
+    </div>
+  </footer>
+  <script src="/assets/vendor/pdf-lib.min.js"></script>
+  <script src="/assets/vendor/supabase.js"></script>
+  <script type="module" src="/assets/admin/pages/settings.js"></script>
+</body>
+</html>

@@ -506,3 +506,7 @@ h2::after {
   font-size: 0.9rem;
   color: #9aa8b8;
 }
+.footer-admin {
+  margin-left: 0.85rem;
+  font-size: 0.82rem;
+}

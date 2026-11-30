@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Milton Station</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/admin/">
+        <img class="brand-mark" src="/assets/logo-badge.png" width="52" height="52" alt="">
+        <span class="brand-text">
+          <span class="brand-name">Milton Station</span>
+          <span class="brand-tag">Admin</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Admin">
+        <a href="/">Public site</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap login-wrap">
+      <div class="login-card" id="checking">
+        <p class="section-label">Admin</p>
+        <h1>Checking your sign-in…</h1>
+      </div>
+
+      <div class="login-card" id="signin" hidden>
+        <p class="section-label">Admin</p>
+        <h1>Sign in</h1>
+        <p class="admin-lead">For Milton Station staff. This page is not part of the public site.</p>
+        <form class="admin-form" id="signin-form" novalidate>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="username" required maxlength="254">
+          </div>
+          <div class="form-field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <div class="check-row">
+            <input id="show-password" type="checkbox">
+            <label for="show-password">Show password</label>
+          </div>
+          <div class="button-row" style="margin-top:1rem;">
+            <button class="btn" type="submit">Sign in</button>
+          </div>
+          <p class="form-status" id="signin-status" role="status" tabindex="-1" hidden></p>
+        </form>
+        <p class="alt-actions">
+          <button type="button" id="forgot-open">Forgot password</button>
+          <span aria-hidden="true"> · </span>
+          <button type="button" id="magic-open">Email me a sign-in link</button>
+        </p>
+        <form class="admin-form" id="forgot-form" hidden novalidate>
+          <div class="form-field">
+            <label for="forgot-email">Email for the reset link</label>
+            <input id="forgot-email" name="email" type="email" autocomplete="username" required maxlength="254">
+          </div>
+          <button class="btn btn-ghost" type="submit">Send reset link</button>
+          <p class="form-status" id="forgot-status" role="status" tabindex="-1" hidden></p>
+        </form>
+        <form class="admin-form" id="magic-form" hidden novalidate>
+          <div class="form-field">
+            <label for="magic-email">Email for the sign-in link</label>
+            <input id="magic-email" name="email" type="email" autocomplete="username" required maxlength="254">
+          </div>
+          <button class="btn btn-ghost" type="submit">Send sign-in link</button>
+          <p class="form-status" id="magic-status" role="status" tabindex="-1" hidden></p>
+        </form>
+      </div>
+
+      <div class="login-card" id="reset" hidden>
+        <p class="section-label">Admin</p>
+        <h1>Choose a password</h1>
+        <p class="admin-lead">Use at least 8 characters. You’ll sign in with it next time.</p>
+        <form class="admin-form" id="reset-form" novalidate>
+          <div class="form-field">
+            <label for="new-password">New password</label>
+            <input id="new-password" name="password" type="password" autocomplete="new-password" required minlength="8">
+          </div>
+          <button class="btn" type="submit">Save password</button>
+          <p class="form-status" id="reset-status" role="status" tabindex="-1" hidden></p>
+        </form>
+      </div>
+
+      <div class="login-card" id="dashboard" hidden>
+        <p class="section-label">Admin</p>
+        <h1>Milton Station</h1>
+        <p class="admin-who" data-admin-who hidden></p>
+        <div class="link-grid">
+          <a class="link-card" href="/admin/certificate/"><strong>Resale certificate</strong><span>Fill Oregon Form 150-800-002 and email it.</span></a>
+          <a class="link-card" href="/admin/history/"><strong>History</strong><span>Download or resend a certificate.</span></a>
+          <a class="link-card" href="/admin/settings/"><strong>Settings</strong><span>Business details, your name, and signature.</span></a>
+          <a class="link-card" href="/admin/admins/"><strong>Admins</strong><span>Owners can invite or remove staff.</span></a>
+        </div>
+        <p class="alt-actions"><button type="button" id="dash-sign-out">Sign out</button></p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-bottom">Milton Station LLC · <a href="/">Public site</a></p>
+    </div>
+  </footer>
+  <script src="/assets/vendor/supabase.js"></script>
+  <script type="module" src="/assets/admin/pages/login.js"></script>
+</body>
+</html>
