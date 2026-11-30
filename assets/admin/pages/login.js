@@ -1,4 +1,4 @@
-import { demoRequested, preserveDemoLinks, showStatus, supabase, urlAuthType } from "../client.js";
+import { applyRoleNav, demoRequested, demoViewer, noteDemoRole, preserveDemoLinks, roleLabel, showStatus, supabase, urlAuthType } from "../client.js";
 
 const panels = {
   checking: document.getElementById("checking"),
@@ -30,7 +30,11 @@ async function adminRow(userId) {
 function greet(admin) {
   const who = document.querySelector("[data-admin-who]");
   who.hidden = false;
-  who.textContent = `Signed in as ${admin.display_name || admin.email} · ${admin.role}`;
+  who.textContent = `Signed in as ${admin.display_name || admin.email} · ${roleLabel(admin.role)}`;
+  applyRoleNav(admin);
+  const banner = document.querySelector("[data-demo-banner]");
+  if (banner) banner.hidden = !demoRequested();
+  noteDemoRole(admin);
 }
 
 async function enter(user) {
@@ -38,7 +42,7 @@ async function enter(user) {
   if (!admin) {
     await supabase.auth.signOut();
     show("signin");
-    showStatus(document.getElementById("signin-status"), "error", "That account is not an admin of Milton Station.");
+    showStatus(document.getElementById("signin-status"), "error", "That account does not have access to Milton Station.");
     return;
   }
   const next = new URLSearchParams(location.search).get("next") || "";
@@ -146,7 +150,7 @@ const recovery = urlAuthType === "recovery" || urlAuthType === "invite";
 
 if (demoRequested()) {
   preserveDemoLinks();
-  greet({ display_name: "Ryan Madsen", email: "ryan@miltonstation.com", role: "owner" });
+  greet(demoViewer());
   show("dashboard");
 } else if (!supabase) {
   show("signin");
@@ -160,7 +164,7 @@ supabase.auth.onAuthStateChange((event) => {
 try {
   if (params.get("denied") === "1") {
     show("signin");
-    showStatus(document.getElementById("signin-status"), "error", "That account is not an admin of Milton Station.");
+    showStatus(document.getElementById("signin-status"), "error", "That account does not have access to Milton Station.");
   } else if (recovery) {
     show("reset");
   } else {

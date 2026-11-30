@@ -28,7 +28,7 @@ Deno.serve(async (req) => {
     console.error(targetError);
     return json(req, 500, { error: "Could not find that admin." });
   }
-  if (!target) return json(req, 404, { error: "That person is not an admin." });
+  if (!target) return json(req, 404, { error: "That person does not have access." });
 
   if (target.role === "owner") {
     const { count, error: countError } = await auth.service
@@ -50,7 +50,9 @@ Deno.serve(async (req) => {
     console.error(deleteError);
     const message = /keep at least one owner/i.test(deleteError.message)
       ? "Keep at least one owner."
-      : "Could not remove that admin.";
+      : /foreign key|milton_station_handoffs/i.test(deleteError.message)
+        ? "This person has handoff records. Change their role instead of removing them, so those handoffs stay attached to them."
+        : "Could not remove that admin.";
     return json(req, 400, { error: message });
   }
 

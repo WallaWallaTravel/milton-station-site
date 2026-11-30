@@ -99,11 +99,14 @@
         <p class="section-label">Admin</p>
         <h1>Milton Station</h1>
         <p class="admin-who" data-admin-who hidden></p>
+        <p class="demo-banner" data-demo-banner hidden>Local preview. Nothing is saved.</p>
         <div class="link-grid">
-          <a class="link-card" href="/admin/certificate/"><strong>Resale certificate</strong><span>Fill Oregon Form 150-800-002 and email it.</span></a>
-          <a class="link-card" href="/admin/history/"><strong>History</strong><span>Download or resend a certificate.</span></a>
-          <a class="link-card" href="/admin/settings/"><strong>Settings</strong><span>Business details, your name, and signature.</span></a>
-          <a class="link-card" href="/admin/admins/"><strong>Admins</strong><span>Owners can invite or remove staff.</span></a>
+          <a class="link-card" href="/admin/handoffs/"><strong>Handoffs</strong><span>Log a package you handed to a customer.</span></a>
+          <a class="link-card" href="/admin/reports/" data-min-role="admin" hidden><strong>Reports</strong><span>Handoffs and packages by person.</span></a>
+          <a class="link-card" href="/admin/certificate/" data-min-role="admin" hidden><strong>Resale certificate</strong><span>Fill Oregon Form 150-800-002 and email it.</span></a>
+          <a class="link-card" href="/admin/history/" data-min-role="admin" hidden><strong>History</strong><span>Download or resend a certificate.</span></a>
+          <a class="link-card" href="/admin/settings/" data-min-role="admin" hidden><strong>Settings</strong><span>Business details, your name, and signature.</span></a>
+          <a class="link-card" href="/admin/admins/" data-min-role="admin" hidden><strong>Admins</strong><span>Owners invite helpers and change roles.</span></a>
         </div>
         <p class="alt-actions"><button type="button" id="dash-sign-out">Sign out</button></p>
       </div>

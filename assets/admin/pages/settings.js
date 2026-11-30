@@ -18,7 +18,7 @@ function fillBusiness(settings) {
   businessForm.querySelector(`[name="only_oregon_location"][value="${choice}"]`).checked = true;
 }
 
-const ctx = await requireAdmin();
+const ctx = await requireAdmin({ roles: ["owner", "admin"] });
 if (!ctx) {
   /* redirected */
 } else {

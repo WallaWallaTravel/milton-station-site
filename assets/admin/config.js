@@ -39,6 +39,21 @@ export function formatUsDate(iso) {
   return `${match[2]}/${match[3]}/${match[1]}`;
 }
 
+export const BUSINESS_TIME_ZONE = "America/Los_Angeles";
+
+export function formatWhen(iso) {
+  const date = new Date(iso || "");
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: BUSINESS_TIME_ZONE,
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(date);
+}
+
 export function formatLongDate(iso) {
   const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
   if (!match) return "";
