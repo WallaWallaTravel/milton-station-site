@@ -1,9 +1,11 @@
 import { createClient, type SupabaseClient } from "jsr:@supabase/supabase-js@2";
 
+export type StaffRole = "owner" | "admin" | "helper";
+
 export type AdminRow = {
   user_id: string;
   email: string;
-  role: "owner" | "admin";
+  role: StaffRole;
   display_name: string;
   title: string;
 };
@@ -71,7 +73,7 @@ export function serviceClient(): SupabaseClient {
 
 export async function requireAdmin(
   req: Request,
-  options?: { owner?: boolean },
+  options?: { owner?: boolean; roles?: StaffRole[] },
 ): Promise<
   | { ok: true; userId: string; email: string; admin: AdminRow; service: SupabaseClient }
   | { ok: false; response: Response }
@@ -106,10 +108,20 @@ export async function requireAdmin(
     return { ok: false, response: json(req, 500, { error: "Could not check admin access." }) };
   }
   if (!admin) {
-    return { ok: false, response: json(req, 403, { error: "This account is not a Milton Station admin." }) };
+    return { ok: false, response: json(req, 403, { error: "This account does not have access to Milton Station." }) };
   }
-  if (options?.owner && admin.role !== "owner") {
+  const role = admin.role;
+  if (role !== "owner" && role !== "admin" && role !== "helper") {
+    return { ok: false, response: json(req, 403, { error: "This account does not have access to Milton Station." }) };
+  }
+  if (options?.owner && role !== "owner") {
     return { ok: false, response: json(req, 403, { error: "Only an owner can do that." }) };
+  }
+  // Helpers can log handoffs through the database. They cannot call these functions
+  // unless a caller explicitly lists "helper".
+  const allowed = options?.roles ?? ["owner", "admin"];
+  if (!allowed.includes(role)) {
+    return { ok: false, response: json(req, 403, { error: "You don’t have permission to do that." }) };
   }
 
   return {

@@ -113,7 +113,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return empty(req);
   if (req.method !== "POST") return json(req, 405, { error: "Use POST." });
 
-  const auth = await requireAdmin(req);
+  const auth = await requireAdmin(req, { roles: ["owner", "admin"] });
   if (!auth.ok) return auth.response;
 
   let body: Record<string, unknown>;

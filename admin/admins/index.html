@@ -25,10 +25,12 @@
         </span>
       </a>
       <nav class="nav" aria-label="Admin">
-        <a href="/admin/certificate/" data-nav="certificate">Certificate</a>
-        <a href="/admin/history/" data-nav="history">History</a>
-        <a href="/admin/settings/" data-nav="settings">Settings</a>
-        <a href="/admin/admins/" data-nav="admins">Admins</a>
+        <a href="/admin/handoffs/" data-nav="handoffs">Handoffs</a>
+        <a href="/admin/reports/" data-nav="reports" data-min-role="admin" hidden>Reports</a>
+        <a href="/admin/certificate/" data-nav="certificate" data-min-role="admin" hidden>Certificate</a>
+        <a href="/admin/history/" data-nav="history" data-min-role="admin" hidden>History</a>
+        <a href="/admin/settings/" data-nav="settings" data-min-role="admin" hidden>Settings</a>
+        <a href="/admin/admins/" data-nav="admins" data-min-role="admin" hidden>Admins</a>
         <button type="button" class="nav-button" id="sign-out" hidden>Sign out</button>
       </nav>
     </div>
@@ -39,7 +41,7 @@
       <p class="section-label">People</p>
       <h1>Admins</h1>
       <p class="admin-who" data-admin-who hidden></p>
-      <p class="admin-lead">Only people on this list can open the admin area. An owner can add or remove others. Removing someone here does not delete their login on the shared project.</p>
+      <p class="admin-lead">Only people on this list can open the admin area. An owner chooses helper, admin, or owner. A helper can log package handoffs and see their own. Removing someone here does not delete their login on the shared project.</p>
       <p class="form-status" id="admins-status" role="status" tabindex="-1" hidden></p>
       <div class="admin-card">
         <table class="admin-table">
@@ -55,7 +57,7 @@
         </table>
       </div>
       <form class="admin-card admin-form stack-form" id="invite-form" hidden novalidate>
-        <h2>Add an admin</h2>
+        <h2>Add a person</h2>
         <div class="form-field">
           <label for="invite-email">Email</label>
           <input id="invite-email" name="email" type="email" required maxlength="254" autocomplete="off">
@@ -71,9 +73,11 @@
         <div class="form-field">
           <label for="invite-role">Role</label>
           <select id="invite-role" name="role">
+            <option value="helper">Helper — handoffs only</option>
             <option value="admin" selected>Admin</option>
             <option value="owner">Owner</option>
           </select>
+          <p class="field-hint">Helpers log handoffs and see only their own. Admins also run reports and certificates. Owners can void handoffs and manage people.</p>
         </div>
         <button class="btn" type="submit">Send invite</button>
       </form>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handoffs — Milton Station admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/admin/">
+        <img class="brand-mark" src="/assets/logo-badge.png" width="52" height="52" alt="">
+        <span class="brand-text">
+          <span class="brand-name">Milton Station</span>
+          <span class="brand-tag">Admin</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Admin">
+        <a href="/admin/handoffs/" data-nav="handoffs">Handoffs</a>
+        <a href="/admin/reports/" data-nav="reports" data-min-role="admin" hidden>Reports</a>
+        <a href="/admin/certificate/" data-nav="certificate" data-min-role="admin" hidden>Certificate</a>
+        <a href="/admin/history/" data-nav="history" data-min-role="admin" hidden>History</a>
+        <a href="/admin/settings/" data-nav="settings" data-min-role="admin" hidden>Settings</a>
+        <a href="/admin/admins/" data-nav="admins" data-min-role="admin" hidden>Admins</a>
+        <button type="button" class="nav-button" id="sign-out" hidden>Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="admin-main">
+    <div class="wrap">
+      <p class="demo-banner" data-demo-banner hidden>Local preview. Handoffs stay in this browser tab.</p>
+      <p class="section-label">Counter</p>
+      <h1>Log a handoff</h1>
+      <p class="admin-who" data-admin-who hidden></p>
+      <p class="admin-lead" id="handoff-lead"></p>
+      <form class="admin-card admin-form" id="handoff-form" novalidate>
+        <div class="form-field">
+          <label for="customer-name">Customer name</label>
+          <input id="customer-name" name="customer_name" type="text" required maxlength="120" autocomplete="off" autofocus>
+        </div>
+        <div class="form-field">
+          <label for="package-count" id="package-label">Packages</label>
+          <div class="stepper">
+            <button class="btn btn-ghost" type="button" id="package-less" aria-label="Fewer packages">−</button>
+            <input id="package-count" name="package_count" type="number" inputmode="numeric" min="1" max="200" value="1" required aria-labelledby="package-label">
+            <button class="btn btn-ghost" type="button" id="package-more" aria-label="More packages">+</button>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="tracking">Tracking, last digits, or carrier</label>
+          <input id="tracking" name="tracking_hint" type="text" maxlength="80" autocomplete="off" placeholder="Optional">
+        </div>
+        <div class="form-field">
+          <label for="notes">Notes</label>
+          <input id="notes" name="notes" type="text" maxlength="500" autocomplete="off" placeholder="Optional">
+        </div>
+        <div class="check-row">
+          <input id="id-checked" name="id_checked" type="checkbox">
+          <label for="id-checked">Customer ID checked</label>
+        </div>
+        <div class="form-field" id="time-field" hidden>
+          <label for="handed-at">Time</label>
+          <input id="handed-at" name="handed_at" type="datetime-local">
+          <p class="field-hint">Leave this alone and the handoff is stamped when you tap Log. Only an owner can set a different time.</p>
+        </div>
+        <div class="button-row" style="margin-top:1rem;">
+          <button class="btn btn-block" type="submit">Log handoff</button>
+        </div>
+        <p class="form-status" id="handoff-status" role="status" tabindex="-1" hidden></p>
+      </form>
+
+      <form class="admin-card admin-form stack-form" id="correct-form" hidden novalidate>
+        <h2>Correct this handoff</h2>
+        <p class="field-hint" id="correct-handler"></p>
+        <div class="form-field">
+          <label for="correct-customer">Customer name</label>
+          <input id="correct-customer" name="customer_name" type="text" required maxlength="120" autocomplete="off">
+        </div>
+        <div class="form-field">
+          <label for="correct-count">Packages</label>
+          <input id="correct-count" name="package_count" type="number" inputmode="numeric" min="1" max="200" required>
+        </div>
+        <div class="form-field">
+          <label for="correct-tracking">Tracking, last digits, or carrier</label>
+          <input id="correct-tracking" name="tracking_hint" type="text" maxlength="80" autocomplete="off">
+        </div>
+        <div class="form-field">
+          <label for="correct-notes">Notes</label>
+          <input id="correct-notes" name="notes" type="text" maxlength="500" autocomplete="off">
+        </div>
+        <div class="check-row">
+          <input id="correct-id" name="id_checked" type="checkbox">
+          <label for="correct-id">Customer ID checked</label>
+        </div>
+        <div class="form-field">
+          <label for="correct-time">Time</label>
+          <input id="correct-time" name="handed_at" type="datetime-local" required>
+        </div>
+        <div class="button-row">
+          <button class="btn" type="submit">Save correction</button>
+          <button class="btn btn-ghost" type="button" id="correct-cancel">Cancel</button>
+        </div>
+      </form>
+
+      <form class="admin-card admin-form stack-form" id="void-form" hidden novalidate>
+        <h2>Void this handoff</h2>
+        <p class="field-hint" id="void-who"></p>
+        <div class="form-field">
+          <label for="void-reason">Reason</label>
+          <input id="void-reason" name="reason" type="text" required maxlength="300" autocomplete="off">
+        </div>
+        <div class="button-row">
+          <button class="btn btn-danger" type="submit">Void handoff</button>
+          <button class="btn btn-ghost" type="button" id="void-cancel">Cancel</button>
+        </div>
+      </form>
+
+      <h2 class="stack-form">Recent handoffs</h2>
+      <p class="field-hint" id="recent-note"></p>
+      <div class="admin-card" style="margin-top:0.8rem;">
+        <p id="recent-empty" hidden>No handoffs yet.</p>
+        <table class="admin-table" id="recent-table" hidden>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Customer</th>
+              <th>Pkgs</th>
+              <th>Handled by</th>
+              <th>Tracking</th>
+              <th>ID</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="recent-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-bottom">Milton Station LLC · <a href="/">Public site</a></p>
+    </div>
+  </footer>
+  <script src="/assets/vendor/supabase.js"></script>
+  <script type="module" src="/assets/admin/pages/handoffs.js"></script>
+</body>
+</html>

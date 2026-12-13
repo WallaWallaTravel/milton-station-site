@@ -188,7 +188,7 @@ document.getElementById("save-signature").addEventListener("click", async () => 
   }
 });
 
-ctx = await requireAdmin();
+ctx = await requireAdmin({ roles: ["owner", "admin"] });
 if (ctx) {
   await mountShell("certificate", ctx.admin);
   api = createApi(ctx);

@@ -1,4 +1,4 @@
-import { createApi, mountShell, requireAdmin, showStatus } from "../client.js";
+import { createApi, mountShell, requireAdmin, roleLabel, showStatus } from "../client.js";
 
 const body = document.getElementById("admin-body");
 const inviteForm = document.getElementById("invite-form");
@@ -16,10 +16,11 @@ function render(rows, ctx) {
     const you = row.user_id === ctx.admin.user_id ? " (you)" : "";
     const roleCell = owner && row.user_id !== ctx.admin.user_id
       ? `<select data-role="${escapeHtml(row.user_id)}" aria-label="Role for ${escapeHtml(row.email)}">
+          <option value="helper"${row.role === "helper" ? " selected" : ""}>Helper</option>
           <option value="admin"${row.role === "admin" ? " selected" : ""}>Admin</option>
           <option value="owner"${row.role === "owner" ? " selected" : ""}>Owner</option>
         </select>`
-      : escapeHtml(row.role);
+      : escapeHtml(roleLabel(row.role));
     const remove = owner && row.user_id !== ctx.admin.user_id
       ? `<button type="button" class="btn btn-danger" data-remove="${escapeHtml(row.user_id)}">Remove</button>`
       : "";
@@ -32,7 +33,7 @@ function render(rows, ctx) {
   }).join("");
 }
 
-const ctx = await requireAdmin();
+const ctx = await requireAdmin({ roles: ["owner", "admin"] });
 if (ctx) {
   await mountShell("admins", ctx.admin);
   const api = createApi(ctx);

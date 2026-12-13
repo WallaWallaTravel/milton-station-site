@@ -47,7 +47,7 @@ function render(rows) {
   }).join("");
 }
 
-const ctx = await requireAdmin();
+const ctx = await requireAdmin({ roles: ["owner", "admin"] });
 if (ctx) {
   await mountShell("history", ctx.admin);
   const api = createApi(ctx);

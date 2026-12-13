@@ -18,12 +18,12 @@ Deno.serve(async (req) => {
   }
 
   const email = String(body.email ?? "").trim().toLowerCase();
-  const role = body.role === "owner" ? "owner" : body.role === "admin" ? "admin" : "";
+  const role = body.role === "owner" || body.role === "admin" || body.role === "helper" ? body.role : "";
   const displayName = String(body.display_name ?? "").trim().slice(0, 120);
   const title = String(body.title ?? "").trim().slice(0, 80);
 
   if (!isEmail(email)) return json(req, 400, { error: "Enter a valid email address." });
-  if (!role) return json(req, 400, { error: "Choose a role of admin or owner." });
+  if (!role) return json(req, 400, { error: "Choose a role of helper, admin, or owner." });
 
   const { data: existing, error: existingError } = await auth.service
     .from("milton_station_admins")
@@ -34,7 +34,7 @@ Deno.serve(async (req) => {
     console.error(existingError);
     return json(req, 500, { error: "Could not check that email." });
   }
-  if (existing) return json(req, 409, { error: "That person is already an admin." });
+  if (existing) return json(req, 409, { error: "That person already has access." });
 
   let userId: string | null = null;
   let invited = false;
@@ -73,7 +73,7 @@ Deno.serve(async (req) => {
   });
   if (insertError) {
     console.error(insertError);
-    return json(req, 500, { error: "The account exists, but adding them as an admin failed." });
+    return json(req, 500, { error: "The account exists, but adding them failed." });
   }
 
   return json(req, 200, {

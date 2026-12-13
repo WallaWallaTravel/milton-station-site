@@ -25,10 +25,12 @@
         </span>
       </a>
       <nav class="nav" aria-label="Admin">
-        <a href="/admin/certificate/" data-nav="certificate">Certificate</a>
-        <a href="/admin/history/" data-nav="history">History</a>
-        <a href="/admin/settings/" data-nav="settings">Settings</a>
-        <a href="/admin/admins/" data-nav="admins">Admins</a>
+        <a href="/admin/handoffs/" data-nav="handoffs">Handoffs</a>
+        <a href="/admin/reports/" data-nav="reports" data-min-role="admin" hidden>Reports</a>
+        <a href="/admin/certificate/" data-nav="certificate" data-min-role="admin" hidden>Certificate</a>
+        <a href="/admin/history/" data-nav="history" data-min-role="admin" hidden>History</a>
+        <a href="/admin/settings/" data-nav="settings" data-min-role="admin" hidden>Settings</a>
+        <a href="/admin/admins/" data-nav="admins" data-min-role="admin" hidden>Admins</a>
         <button type="button" class="nav-button" id="sign-out" hidden>Sign out</button>
       </nav>
     </div>

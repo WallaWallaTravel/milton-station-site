@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports — Milton Station admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/admin/">
+        <img class="brand-mark" src="/assets/logo-badge.png" width="52" height="52" alt="">
+        <span class="brand-text">
+          <span class="brand-name">Milton Station</span>
+          <span class="brand-tag">Admin</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Admin">
+        <a href="/admin/handoffs/" data-nav="handoffs">Handoffs</a>
+        <a href="/admin/reports/" data-nav="reports" data-min-role="admin" hidden>Reports</a>
+        <a href="/admin/certificate/" data-nav="certificate" data-min-role="admin" hidden>Certificate</a>
+        <a href="/admin/history/" data-nav="history" data-min-role="admin" hidden>History</a>
+        <a href="/admin/settings/" data-nav="settings" data-min-role="admin" hidden>Settings</a>
+        <a href="/admin/admins/" data-nav="admins" data-min-role="admin" hidden>Admins</a>
+        <button type="button" class="nav-button" id="sign-out" hidden>Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="admin-main">
+    <div class="wrap">
+      <p class="demo-banner" data-demo-banner hidden>Local preview. These counts use sample handoffs in this browser tab.</p>
+      <p class="section-label">Compensation</p>
+      <h1>Handoff reports</h1>
+      <p class="admin-who" data-admin-who hidden></p>
+      <p class="admin-lead">Counts use Pacific time, Monday through Sunday. Voided handoffs stay on the log and are left out of these numbers.</p>
+      <p class="form-status" id="report-status" role="status" tabindex="-1" hidden></p>
+      <div class="preset-row" role="group" aria-label="Date range">
+        <button type="button" data-preset="today">Today</button>
+        <button type="button" data-preset="week">This week</button>
+        <button type="button" data-preset="month" aria-pressed="true">This month</button>
+        <button type="button" data-preset="last-month">Last month</button>
+      </div>
+      <form class="admin-form range-bar" id="range-form">
+        <div class="form-field">
+          <label for="range-start">From</label>
+          <input id="range-start" name="start" type="date" required>
+        </div>
+        <div class="form-field">
+          <label for="range-end">Through</label>
+          <input id="range-end" name="end" type="date" required>
+        </div>
+        <button class="btn" type="submit">Apply</button>
+      </form>
+      <p class="totals" id="report-totals"></p>
+      <div class="button-row" style="margin-bottom:1rem;">
+        <button class="btn btn-ghost" type="button" id="export-summary">Download summary CSV</button>
+        <button class="btn btn-ghost" type="button" id="export-rows">Download handoffs CSV</button>
+      </div>
+      <h2>By person</h2>
+      <div class="admin-card">
+        <p id="people-empty" hidden>No handoffs in this range.</p>
+        <table class="admin-table" id="people-table" hidden>
+          <thead>
+            <tr>
+              <th>Person</th>
+              <th>Handoffs</th>
+              <th>Packages</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="people-body"></tbody>
+        </table>
+      </div>
+      <h2 class="stack-form" id="days-heading">By day</h2>
+      <div class="admin-card">
+        <p id="days-empty" hidden>No handoffs in this range.</p>
+        <table class="admin-table" id="days-table" hidden>
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Handoffs</th>
+              <th>Packages</th>
+            </tr>
+          </thead>
+          <tbody id="days-body"></tbody>
+        </table>
+      </div>
+      <div id="detail-section" hidden>
+        <h2 class="stack-form" id="detail-title">Handoffs</h2>
+        <p class="field-hint"><button type="button" class="person-button" id="detail-clear">Show everyone</button></p>
+        <div class="admin-card" style="margin-top:0.8rem;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Customer</th>
+                <th>Pkgs</th>
+                <th>Tracking</th>
+                <th>ID</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="detail-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-bottom">Milton Station LLC · <a href="/">Public site</a></p>
+    </div>
+  </footer>
+  <script src="/assets/vendor/supabase.js"></script>
+  <script type="module" src="/assets/admin/pages/reports.js"></script>
+</body>
+</html>
