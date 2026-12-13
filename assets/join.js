@@ -54,9 +54,9 @@
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
     form.querySelector(".form-status").hidden = true;
-    var name = form.full_name.value.trim();
-    var email = form.email.value.trim();
-    var mobile = form.mobile.value.trim();
+    var name = form.elements["full_name"].value.trim();
+    var email = form.elements["email"].value.trim();
+    var mobile = form.elements["mobile"].value.trim();
     var ok = true;
     FIELDS.forEach(function (f) { setError(f, ""); });
     if (name.length < 2 || name.length > 160) { setError("full_name", "Enter your full name."); ok = false; }
@@ -84,9 +84,9 @@
         full_name: name,
         email: email,
         mobile: mobile,
-        website: form.website.value,
+        website: form.elements["website"].value,
         token: token,
-        sms_consent: form.sms_consent.checked,
+        sms_consent: form.elements["sms_consent"].checked,
         page_url: window.location.href
       };
       if (payload.sms_consent) {
@@ -123,4 +123,9 @@
       button.textContent = label;
     }
   });
+
+  // The button stays disabled in the page until this script is running, so a form is never submitted the plain browser way.
+  var submitButton = form.querySelector('button[type="submit"]');
+  if (submitButton) submitButton.disabled = false;
+  form.setAttribute("data-ready", "");
 })();

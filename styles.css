@@ -514,3 +514,8 @@ h2::after {
 /* Spam trap: present for scripts, invisible to people and screen readers. */
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .signup-card .form-status.success p { margin: 0; }
+
+/* Shown only if the form script has not started a few seconds after the page loads. */
+.form-offline { display: none; }
+.signup-form:not([data-ready]) .form-offline { display: block; animation: form-offline-wait 0s 5s backwards; }
+@keyframes form-offline-wait { from { visibility: hidden; } }

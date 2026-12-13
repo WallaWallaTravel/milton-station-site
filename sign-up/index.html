@@ -27,7 +27,6 @@
       </a>
       <nav class="nav" aria-label="Primary">
         <a href="/">Home</a>
-        <a href="/sign-up/" aria-current="page">Become a Member</a>
         <a href="/privacy">Privacy</a>
         <a href="/sms-terms">SMS Terms</a>
       </nav>
@@ -69,7 +68,8 @@
               </div>
               <p id="sms-consent-error" class="field-error" data-error-for="sms_consent" hidden></p>
             </div>
-            <button class="btn" type="submit" data-copy="cta">Become a Member</button>
+            <button class="btn" type="submit" disabled>Submit</button>
+            <p class="field-hint form-offline">If the Submit button stays gray, reload this page or call <a href="tel:+15418091630">(541) 809-1630</a>.</p>
             <p class="field-hint" data-copy="confirm">We’ll confirm your account by email.</p>
             <p class="form-status" role="status" tabindex="-1" hidden></p>
             <noscript>
@@ -101,7 +101,6 @@
         <div>
           <p class="footer-name" style="font-size:1.05rem;">Policies</p>
           <nav class="footer-nav" aria-label="Policies">
-            <a href="/sign-up/">Become a Member</a>
             <a href="/privacy">Privacy Policy</a>
             <a href="/sms-terms">SMS Terms</a>
           </nav>
@@ -110,7 +109,7 @@
       <p class="footer-bottom">&copy; 2026 Milton Station LLC. Private-carrier package receiving and pickup — not a U.S. Postal Service mail facility. <a class="footer-admin" href="/admin/">Admin</a></p>
     </div>
   </footer>
-  <script src="/assets/join-copy.js"><\/script>
-  <script src="/assets/join.js"><\/script>
+  <script src="/assets/join-copy.js"></script>
+  <script src="/assets/join.js"></script>
 </body>
 </html>
