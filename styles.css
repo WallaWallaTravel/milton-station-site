@@ -510,3 +510,7 @@ h2::after {
   margin-left: 0.85rem;
   font-size: 0.82rem;
 }
+
+/* Spam trap: present for scripts, invisible to people and screen readers. */
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.signup-card .form-status.success p { margin: 0; }
